@@ -44,6 +44,8 @@ chiangs-ink/
     │   ├── home.tsx                  ← Homepage (composes home section components)
     │   ├── contact.tsx               ← Contact page
     │   ├── not-found.tsx             ← 404 catch-all route; random 3-way canvas variant
+    │   ├── sitemap.xml.ts            ← Resource route: /sitemap.xml from static paths +
+    │   │                               published MDX (drafts + noindex /privacy excluded)
     │   ├── work/
     │   │   ├── index.tsx             ← Work index
     │   │   └── $slug.tsx             ← Project page: hero (72vh, heroImage or SVG pattern
