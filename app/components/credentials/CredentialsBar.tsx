@@ -33,14 +33,15 @@ const STATUS_BODY_1_C = ".";
 const STATUS_BODY_2 =
   "Available for senior technology and product leadership roles.";
 
-// Stat column classNames — mobile: plain cells; desktop: bg steps + borders + padding
+// Stat column classNames — below xl: plain cells in a 2-col grid; xl+: bg steps + borders + padding.
+// The 8-panel row needs ~1240px, so it must not switch on before xl (1280px).
 const STAT_CLASS_COMMON =
-  "flex flex-col gap-3 md:flex-1 md:px-5 md:pb-8 md:pt-20";
-const STAT_CLASS_STEP_COMMON = "md:border-r md:border-border";
-const STAT_CLASS_STEP_1_BORDER = `md:bg-hover-surface ${STAT_CLASS_COMMON} ${STAT_CLASS_STEP_COMMON}`;
-const STAT_CLASS_STEP_2_BORDER = `md:bg-surface-high ${STAT_CLASS_COMMON} ${STAT_CLASS_STEP_COMMON}`;
-const STAT_CLASS_STEP_3_BORDER = `md:bg-surface-highest ${STAT_CLASS_COMMON} ${STAT_CLASS_STEP_COMMON}`;
-const STAT_CLASS_STEP_3_LAST = `md:bg-surface-highest ${STAT_CLASS_COMMON}`;
+  "flex flex-col gap-3 xl:flex-1 xl:px-5 xl:pb-8 xl:pt-20";
+const STAT_CLASS_STEP_COMMON = "xl:border-r xl:border-border";
+const STAT_CLASS_STEP_1_BORDER = `xl:bg-hover-surface ${STAT_CLASS_COMMON} ${STAT_CLASS_STEP_COMMON}`;
+const STAT_CLASS_STEP_2_BORDER = `xl:bg-surface-high ${STAT_CLASS_COMMON} ${STAT_CLASS_STEP_COMMON}`;
+const STAT_CLASS_STEP_3_BORDER = `xl:bg-surface-highest ${STAT_CLASS_COMMON} ${STAT_CLASS_STEP_COMMON}`;
+const STAT_CLASS_STEP_3_LAST = `xl:bg-surface-highest ${STAT_CLASS_COMMON}`;
 
 export function CredentialsBar() {
   useEffect(() => {
@@ -89,11 +90,11 @@ export function CredentialsBar() {
 
   return (
     <section>
-      <div className="flex flex-col md:flex-row">
+      <div className="flex flex-col xl:flex-row">
         {/* ── Col 1 — Identity ── */}
         <div
           data-anim="cred-col"
-          className="bg-bg flex flex-col justify-between p-card md:w-[15%] flex-none min-h-65"
+          className="bg-bg flex flex-col justify-between p-card xl:w-[15%] flex-none min-h-65"
         >
           <TerminalIcon />
           <h2
@@ -113,7 +114,7 @@ export function CredentialsBar() {
         </div>
 
         {/* ── Cols 2–7 — Stats band ── */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 p-card md:flex md:flex-row md:flex-1 md:p-0 md:gap-0">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 p-card xl:flex xl:flex-row xl:flex-1 xl:p-0 xl:gap-0">
           <CredentialStatColumn
             num={STAT_1_NUM}
             label={STAT_1_LABEL}
@@ -149,7 +150,7 @@ export function CredentialsBar() {
         {/* ── Col 8 — Current status ── */}
         <div
           data-anim="cred-col"
-          className="bg-invert-text flex flex-col justify-between p-card md:w-[20%] flex-none"
+          className="bg-invert-text flex flex-col justify-between p-card xl:w-[20%] flex-none"
         >
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium uppercase tracking-[0.15em] text-text-muted">

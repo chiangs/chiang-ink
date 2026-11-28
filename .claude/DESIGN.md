@@ -286,6 +286,44 @@ PORTRAIT (homepage hero — mobile)
   Vertical text: hidden on mobile
   Caption:    hidden on mobile
 
+CREDENTIALS BAR (homepage — directly below hero)
+  Component:  components/credentials/CredentialsBar.tsx
+              + CredentialStatColumn.tsx
+  Breakpoint: xl (1280px) — NOT md. The 8-panel row needs ~1240px
+              (stat labels such as "ORGANISATION" set each column's
+              min width); switching at md overflowed the page from
+              768–1240px, and tablets zoomed out to fit, leaving a blank
+              strip on the right.
+  Below xl (phones + tablets, portrait and landscape) — stacked:
+    Identity:   full width, bg-bg, p-card, min-h-65
+    Stats:      grid-cols-2, gap-x-6 gap-y-10, p-card, no step bgs
+    Status:     full width, bg-invert-text, p-card
+  xl and up — single row:
+    Identity:   w-[15%] flex-none, bg-bg
+    Stats:      6 flex-1 columns, px-5 pb-8 pt-20, 1px border-r border
+                (last column no border); tonal steps in pairs:
+                hover-surface → surface-high → surface-highest
+    Status:     w-[20%] flex-none, bg-invert-text
+  Identity:   TerminalIcon, then "Leader / Mentor / Builder" —
+              Space Grotesk 700, clamp(24px, 2.2vw, 34px), leading 1.15,
+              text-primary
+  Stat num:   Space Grotesk 700, clamp(48px, 4.5vw, 64px),
+              --gradient-accent clipped to text
+  Stat label: Manrope 500, 14px, uppercase, text-muted,
+              ls 0.12em (0.15em at xl)
+  Stats copy: 10 YEARS IN TECH · 10 YEARS IN US DEPT. OF DEFENSE ·
+              9 INDUSTRIES · 8 COUNTRIES · 5+ ORGANISATION TYPES ·
+              20+ PRODUCTS
+  Status:     "CURRENT_STATUS" label (14px caps, ls 0.15em, text-muted)
+              + 10px accent square, right-aligned
+              Body: Manrope 400 16px, leading 1.7, text-primary;
+              "human experiences" + "business value" in accent-deep
+              Sub: Manrope 400 14px, leading 1.6, text-muted —
+              "Available for senior technology and product leadership roles."
+  Motion:     [data-anim="cred-col"] scrollReveal, stagger 0.1
+              Identity lines: opacity 0 / x -28 → 1 / 0, 0.65s,
+              back.out(1.8), stagger 0.13, ScrollTrigger top 85%, once
+
 PORTRAIT (about page)
   Shape:      Circle clip-path, full colour (no duotone/grayscale)
   Desktop:    w-211px h-211px, beside headline in hero row

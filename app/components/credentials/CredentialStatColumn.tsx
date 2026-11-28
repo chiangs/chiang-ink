@@ -22,7 +22,7 @@ export function CredentialStatColumn({ num, label, className }: Props) {
         <span className="font-display font-bold leading-none" style={statNumStyle}>{num}</span>
       </div>
       <div className="flex-1 items-start">
-        <span className="text-sm font-medium uppercase tracking-[0.12em] md:tracking-[0.15em] text-text-muted mt-2 block">
+        <span className="text-sm font-medium uppercase tracking-[0.12em] xl:tracking-[0.15em] text-text-muted mt-2 block">
           {label}
         </span>
       </div>
