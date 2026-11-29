@@ -3,7 +3,7 @@
 // Portrait CSS treatment lives in app.css (.portrait, .portrait-mobile, etc.)
 
 import { useEffect } from "react";
-import { heroLoadSequence } from "~/lib/motion";
+import { heroLoadSequence, shouldPlayHeroIntro } from "~/lib/motion";
 import { SITE_OWNER } from "~/lib/constants";
 
 const gradientTextStyle = {
@@ -46,7 +46,7 @@ const SCROLL_LABEL_MOBILE = "SCROLL";
 
 export function Hero() {
   useEffect(() => {
-    let tl: { kill(): void } | null = null;
+    let tl: ReturnType<typeof heroLoadSequence> | null = null;
     let scrollTween: { kill(): void } | null = null;
     let isMounted = true;
 
@@ -55,7 +55,8 @@ export function Hero() {
       const { ScrollTrigger } = await import("gsap/ScrollTrigger");
       if (!isMounted) return;
       gsap.registerPlugin(ScrollTrigger);
-      tl = heroLoadSequence(gsap);
+      // Intro only on a direct load of "/" — not on client-side navigation back
+      if (shouldPlayHeroIntro()) tl = heroLoadSequence(gsap);
 
       // Fade the entire hero out as user scrolls away
       scrollTween = gsap.to("[data-anim='hero-section']", {
@@ -74,7 +75,8 @@ export function Hero() {
 
     return () => {
       isMounted = false;
-      tl?.kill();
+      // Jump to the end before killing so the shared nav is never left mid-fade
+      tl?.progress(1).kill();
       scrollTween?.kill();
     };
   }, []);
