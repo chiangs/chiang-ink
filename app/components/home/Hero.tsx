@@ -46,7 +46,7 @@ const SCROLL_LABEL_MOBILE = "SCROLL";
 
 export function Hero() {
   useEffect(() => {
-    let tl: { kill(): void } | null = null;
+    let tl: ReturnType<typeof heroLoadSequence> | null = null;
     let scrollTween: { kill(): void } | null = null;
     let isMounted = true;
 
@@ -74,7 +74,8 @@ export function Hero() {
 
     return () => {
       isMounted = false;
-      tl?.kill();
+      // Jump to the end before killing so the shared nav is never left mid-fade
+      tl?.progress(1).kill();
       scrollTween?.kill();
     };
   }, []);

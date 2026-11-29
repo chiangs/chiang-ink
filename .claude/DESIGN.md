@@ -1366,14 +1366,19 @@ root.tsx links:
 
 ## Motion System
 
-Load sequence (homepage):
-  1. 0.0s — "SC" nav fades in
-  2. 0.2s — hero eyebrow slides up + fades in
-  3. 0.4s — "Engineering" slides up 20px, fades in, 0.6s ease-out
-  4. 0.5s — "design." slides up 20px, fades in, 0.6s ease-out
-  5. 0.7s — subtext fades in
-  6. 0.9s — portrait fades in
-  7. 1.1s — nav links fade in left to right, 40ms stagger
+Load sequence (homepage) — heroLoadSequence() in ~/lib/motion.ts:
+  1. 0.0s  — nav fades in, 0.4s
+  2. 0.2s  — hero eyebrow slides up 20px + fades in, 0.6s
+  3. 0.35s — "Engineering" slides up 32px + fades in, 0.7s power2.out
+  4. 0.55s — "design" slides up 32px + fades in, 0.7s power3.out
+  5. 0.9s  — portrait fades in, 0.8s
+  6. 1.1s  — nav links fade in left to right, 0.4s, 40ms stagger
+  7. 1.2s  — sub-headline slides up 16px + fades in, 0.6s
+
+  Plays every time Hero mounts, including client-side navigation back
+    to "/" (intentional — it re-fades the shared nav each time).
+  Leaving "/" mid-sequence: the timeline jumps to its end before being
+    killed (tl.progress(1).kill()), so the nav is never left mid-fade.
 
 Scroll reveals:
   Trigger:      GSAP ScrollTrigger, start: "top 85%"
