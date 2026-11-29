@@ -8,21 +8,8 @@ import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 type GSAP = typeof GSAPType;
 type ST = typeof ScrollTriggerType;
 
-// Hero intro gate — the load sequence fades the shared nav, so replaying it
-// on a client-side route change to "/" reads as a full page reload.
-// Play it at most once per document, and only if the document loaded on "/".
-let heroIntroConsumed = false;
-
-export const shouldPlayHeroIntro = () => {
-  if (heroIntroConsumed) return false;
-  heroIntroConsumed = true;
-  const [entry] = performance.getEntriesByType("navigation");
-  if (!entry) return true;
-  return new URL(entry.name).pathname === "/";
-};
-
 // Hero load sequence
-// Call from Hero.tsx useEffect after mount, gated by shouldPlayHeroIntro()
+// Call from Hero.tsx useEffect after mount
 export const heroLoadSequence = (gsap: GSAP) => {
   const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
 

@@ -1375,12 +1375,8 @@ Load sequence (homepage) — heroLoadSequence() in ~/lib/motion.ts:
   6. 1.1s  — nav links fade in left to right, 0.4s, 40ms stagger
   7. 1.2s  — sub-headline slides up 16px + fades in, 0.6s
 
-  When it plays (shouldPlayHeroIntro()):
-    Only when the document itself loaded on "/" (direct visit or
-    refresh), at most once per document. Client-side navigation back
-    to "/" — S.CHIANG link, nav, browser back — skips it and shows the
-    hero immediately. The sequence fades the shared nav, so replaying
-    it on a route change read as a full page reload.
+  Plays every time Hero mounts, including client-side navigation back
+    to "/" (intentional — it re-fades the shared nav each time).
   Leaving "/" mid-sequence: the timeline jumps to its end before being
     killed (tl.progress(1).kill()), so the nav is never left mid-fade.
 

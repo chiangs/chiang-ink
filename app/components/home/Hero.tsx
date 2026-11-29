@@ -3,7 +3,7 @@
 // Portrait CSS treatment lives in app.css (.portrait, .portrait-mobile, etc.)
 
 import { useEffect } from "react";
-import { heroLoadSequence, shouldPlayHeroIntro } from "~/lib/motion";
+import { heroLoadSequence } from "~/lib/motion";
 import { SITE_OWNER } from "~/lib/constants";
 
 const gradientTextStyle = {
@@ -55,8 +55,7 @@ export function Hero() {
       const { ScrollTrigger } = await import("gsap/ScrollTrigger");
       if (!isMounted) return;
       gsap.registerPlugin(ScrollTrigger);
-      // Intro only on a direct load of "/" — not on client-side navigation back
-      if (shouldPlayHeroIntro()) tl = heroLoadSequence(gsap);
+      tl = heroLoadSequence(gsap);
 
       // Fade the entire hero out as user scrolls away
       scrollTween = gsap.to("[data-anim='hero-section']", {
